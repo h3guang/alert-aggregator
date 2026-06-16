@@ -1,0 +1,20 @@
+aggregator:
+  time_window: 300
+  min_count: 3
+  max_burst: 100
+
+kafka:
+  brokers:
+    - "localhost:9092"
+  group_id: "alert-aggregator"
+  topic: "security-alerts"
+
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+  ttl: 3600
+
+output:
+  webhook_url: "http://localhost:8080/webhook"
+  file_path: "./output/alerts.json"
